@@ -2,7 +2,7 @@
 
 一个帮助创作者把歌曲做成音乐 MV 或卡点手书的 Agent Skill。可以先做十几秒带声样片，确定画风和节奏，再按时间码逐镜返修。
 
-[下载 Skill](https://github.com/MoChun-dev/music-mv-creator/releases/latest/download/music-mv-creator.zip) · [镜头与动效指南](references/direction.md) · [时间轴与交付指南](references/timeline.md)
+[下载 Skill](https://github.com/MoChun-dev/music-mv-creator/releases/latest/download/music-mv-creator.zip) · [创作者指南](guides/README.md) · [卡点手书技巧](guides/beat-editing.md) · [十四版创作复盘](guides/nocturne.md)
 
 ## 作品展示 · Floomin’ All Day — Nocturne
 
