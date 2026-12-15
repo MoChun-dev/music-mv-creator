@@ -1,0 +1,4 @@
+interface:
+  display_name: "音乐 MV 创作"
+  short_description: "从音乐、参考作品或十种画风出发，设计音乐 MV 与卡点手书"
+  default_prompt: "用 $music-mv-creator 帮我创作一支音乐 MV。"

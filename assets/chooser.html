@@ -1,0 +1,161 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../references/styles.js"></script>
+<div id="music-mv-pick" lang="zh-CN">
+<style>
+#music-mv-pick{color-scheme:light dark;--paper:light-dark(#f7f6f2,#18181c);--ink:light-dark(#202025,#fcfbff);--sub:light-dark(#56555f,#c1c1cb);--line:light-dark(#deddd6,#404046);--tile:light-dark(#fff,#242429);--brand:light-dark(#6234cb,#bba5ff);--inv:light-dark(#fff,#1a102b);--tint:light-dark(#eee8fc,#332847);background:var(--paper);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;border-radius:20px;padding:clamp(14px,3.5%,28px);container-type:inline-size}
+#music-mv-pick *{box-sizing:border-box}
+#music-mv-pick [hidden]{display:none!important}
+#music-mv-pick button,#music-mv-pick textarea{font:inherit;color:inherit}
+#music-mv-pick button{padding:0;background:none;border:0;text-align:left}
+#music-mv-pick button:focus-visible,#music-mv-pick textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+#music-mv-pick .mast{display:flex;align-items:center;gap:9px;font:700 11px/22px system-ui;letter-spacing:2px;color:var(--brand)}
+#music-mv-pick .wave{display:flex;gap:3px;align-items:center;height:24px}
+#music-mv-pick .wave i{width:3px;border-radius:4px;background:currentColor;height:7px}
+#music-mv-pick .wave i:nth-child(even){height:15px}
+#music-mv-pick .wave i:nth-child(3){height:22px}
+#music-mv-pick h2{margin:12px 0 18px;font:700 clamp(20px,3.7cqw,28px)/1.34 system-ui;letter-spacing:-.65px;color:var(--ink)}
+#music-mv-pick .routes,#music-mv-pick .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#music-mv-pick .choice,#music-mv-pick .style{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:var(--tile);position:relative;display:flex;flex-direction:column;transition:border-color .15s}
+#music-mv-pick .choice:hover,#music-mv-pick .style:hover,#music-mv-pick .style[aria-pressed=true]{border-color:var(--brand)}
+#music-mv-pick .style[aria-pressed=true]{background:var(--tint);box-shadow:0 0 0 1px var(--brand)}
+#music-mv-pick img{display:block;width:100%;object-fit:cover;aspect-ratio:16/9}
+#music-mv-pick .choice img{aspect-ratio:2.7;object-position:center 46%}
+#music-mv-pick .caption{padding:12px 15px 15px;display:block;width:100%}
+#music-mv-pick .topline,#music-mv-pick .bar{display:flex;gap:8px;align-items:center;width:100%}
+#music-mv-pick strong{font-size:17px;letter-spacing:-.2px;font-weight:650}
+#music-mv-pick .go{margin-left:auto;font:20px/1 system-ui;color:var(--brand)}
+#music-mv-pick .star{font-size:11px;border-radius:6px;background:var(--tint);color:var(--brand);font-weight:600;padding:2px 7px}
+#music-mv-pick .desc{display:block;color:var(--sub);font-size:13px;line-height:1.65;margin-top:4px}
+#music-mv-pick .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:14px}
+#music-mv-pick .style .topline{padding:8px 10px;justify-content:space-between;font-weight:600;font-size:14px}
+#music-mv-pick .style em{font:600 12px/1.6 system-ui;color:var(--brand)}
+#music-mv-pick .bar{justify-content:space-between;flex-wrap:wrap}
+#music-mv-pick .back{color:var(--brand);min-height:40px}
+#music-mv-pick label{display:block;margin:15px 0 6px;font-weight:600}
+#music-mv-pick textarea{border:1px solid var(--line);background:var(--tile);border-radius:12px;display:block;width:100%;padding:11px;resize:vertical;font-size:16px;line-height:1.45}
+#music-mv-pick .submit{background:var(--brand);padding:10px 17px;border-radius:22px;color:var(--inv);font-weight:600;min-height:44px}
+#music-mv-pick button:disabled{opacity:.45;cursor:default}
+#music-mv-pick .actions{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+#music-mv-pick .actions span{flex:1;min-width:128px;overflow-wrap:anywhere;font-size:13px;color:var(--sub)}
+#music-mv-pick .intro{margin:0;color:var(--sub)}
+#music-mv-pick .foot{color:var(--sub);font-size:12px;margin-top:15px}
+#music-mv-pick .words{margin-top:13px;background:var(--tile);border-radius:12px;padding:11px 14px;overflow-wrap:anywhere}
+#music-mv-pick .words summary{color:var(--brand);font-weight:600}
+#music-mv-pick .words p{font-size:13px;margin:8px 0 0;line-height:1.7}
+#music-mv-pick .choice .topline{flex-wrap:wrap}
+#music-mv-pick .star{white-space:nowrap}
+#music-mv-pick .back{min-height:44px}
+@container (min-width:800px){#music-mv-pick .gallery{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@container (max-width:550px){#music-mv-pick .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}#music-mv-pick .routes{grid-template-columns:1fr;gap:9px}#music-mv-pick .choice{display:grid;grid-template-columns:31% 1fr}#music-mv-pick .choice img{height:100%;min-height:100px;object-position:37% center}#music-mv-pick .caption{padding:10px}#music-mv-pick .choice strong{font-size:15px}#music-mv-pick .topline{gap:4px}#music-mv-pick .style .topline{font-size:13px;flex-wrap:wrap;padding:7px}#music-mv-pick .go{font-size:15px}}
+</style>
+<div class="mast"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>MUSIC VIDEO STUDIO</div>
+<section data-page="home">
+<h2>🎬 你想创作怎样的音乐 MV？</h2>
+<div class="routes"></div>
+<div class="foot">示意图只展示画法。角色、场景和配色由你决定。</div>
+</section>
+<section data-page="detail" hidden>
+<button type="button" class="back">← 更换创作方式</button>
+<h2></h2>
+<p class="intro"></p>
+<div class="gallery"></div>
+<details class="words" hidden><summary class="cursor-interaction">查看将使用的画风提示词</summary><div></div></details>
+<label for="music-notes">补充想法（可选）</label>
+<textarea id="music-notes" maxlength="800" rows="2"></textarea>
+<div class="bar actions"><span aria-live="polite"></span><button type="button" class="submit"></button></div>
+<div class="fallback" hidden><label for="music-text">复制这段话发到对话中</label><textarea id="music-text" rows="4" readonly></textarea></div>
+</section>
+<script>
+(()=>{
+const root=document.getElementById('music-mv-pick'),el=s=>root.querySelector(s);
+const home=el('[data-page=home]'),detail=el('[data-page=detail]'),grid=el('.gallery'),notes=el('#music-notes'),status=el('.actions span'),submit=el('.submit'),fallback=el('.fallback'),result=el('#music-text');
+const images=/*PREVIEWS*/{};
+const src=k=>images[k]||'previews/'+k+'.jpg';
+const library=/*STYLES*/musicMvStyles;
+const styles=Object.fromEntries(Object.entries(library).map(([key,value])=>[key,value.name]));
+const words=el('.words'),wordList=el('.words div');
+const routes=[
+['通用音乐 MV','根据音乐情绪、歌词和创作意图，自由设计画面、叙事和镜头。','cel'],
+['卡点手书','以人物原画、有限动画、动态文字、程序化特效和音乐卡点为核心。','glitch'],
+['参考作品创作','提供喜欢的视频、图片或文字描述，我会分析其视觉风格和表现手法。','collage'],
+['自由发挥','我会先分析歌曲，再为你提出几个创作方向。','dreamy']];
+const bridge=()=>typeof window.openai?.sendFollowUpMessage==='function';
+let mode=-1,selected=[],drafts=['','','',''],busy=false;
+// 只有实际选中的画法进入创作需求，图片只在图鉴中展示。
+const styleText=()=>mode===0||mode===1?selected.map((key,i)=>(i===0?'主画风':'辅助画风')+'「'+styles[key]+'」'+library[key].prompt):[];
+function save(){
+ const data={modelContent:mode<0?null:{创作方式:routes[mode][0],画风提示词:styleText(),补充:drafts[mode]},privateContent:{mode,selected,drafts}};
+ try{window.openai?.setWidgetState?.(data)?.catch(()=>{})}catch{}
+}
+function update(){
+ fallback.hidden=true;
+ const lines=styleText();
+ words.hidden=!lines.length;
+ wordList.replaceChildren(...lines.map(text=>{const p=document.createElement('p');p.textContent=text;return p}));
+ const names=selected.map(k=>styles[k]);
+ for(const b of grid.children){
+  const ix=selected.indexOf(b.dataset.id);
+  b.setAttribute('aria-pressed',String(ix>=0));
+  b.querySelector('em').textContent=ix===0?'✓ 主':ix>0?'✓ 辅':'＋';
+ }
+ status.textContent=mode<2?(names.length?'主风格 · '+names[0]+(names.length>1?'　混合 · '+names.slice(1).join('、'):''):'可跳过预设，直接描述想法'):(mode===2?'图片或视频可在聊天中附上':'有歌曲就先听歌，再定方向');
+ submit.textContent=bridge()?'发送选择 →':'复制创作需求';
+}
+function open(i){
+ mode=i;home.hidden=i>=0;detail.hidden=i<0;
+ if(i<0)return;
+ el('section[data-page=detail] h2').textContent=routes[i][0]+(i<2?' · 选择画风':'');
+ el('.intro').textContent=i<2?'可多选，第一张为主画风。创作时只使用画风提示词，示意图不会作为参考图。':i===2?'想借鉴哪些细节，又想避开什么？可以写下想法，或在聊天中直接提供参考作品。':'根据歌曲的情绪、节奏与歌词，先提出几个方向供你比较。';
+ grid.hidden=i>=2;
+ notes.placeholder=['例如，保留赛璐璐人物，背景用拼贴，整体偏暖色。','例如，主歌安静，副歌用鲜艳的波普撞色，少闪白。','例如，只借鉴参考片的镜头节奏，保留我的原创角色。','例如，希望结尾能循环到开头。'][i];
+ notes.value=drafts[i];update();
+}
+routes.forEach(([title,desc,img],i)=>{
+ const b=document.createElement('button');b.type='button';b.className='choice';
+ b.innerHTML='<img alt="" src="'+src(img)+'"><span class="caption"><span class="topline"><strong>'+title+'</strong>'+(i===1?'<span class="star">★ 本 Skill 擅长</span>':'')+'<span class="go" aria-hidden="true">↗</span></span><span class="desc">'+desc+'</span></span>';
+ b.onclick=()=>{open(i);save();el('.back').focus({preventScroll:true})};el('.routes').append(b);
+});
+Object.entries(styles).forEach(([k,label])=>{
+ const b=document.createElement('button');b.type='button';b.className='style';b.dataset.id=k;
+ b.innerHTML='<img alt="" src="'+src(k)+'"><span class="topline">'+label+'<em></em></span>';
+ b.onclick=()=>{selected=selected.includes(k)?selected.filter(x=>x!==k):selected.concat(k);update();save()};grid.append(b);
+});
+el('.back').onclick=()=>{const i=mode;open(-1);save();el('.routes').children[i].focus({preventScroll:true})};
+notes.oninput=()=>{drafts[mode]=notes.value;update();save()};
+function brief(){
+ let msg='$music-mv-creator 我选择「'+routes[mode][0]+'」。';
+ if(styleText().length)msg+='只采用以下画风提示词，示意图不参与创作。'+styleText().join('');
+ if(mode===2)msg+='根据我提供的参考提炼可借鉴的风格与表现手法。';
+ if(mode===3)msg+='请先分析歌曲，再提出几个不同方向供我选择。';
+ if(notes.value.trim())msg+='我的补充想法是「'+notes.value.trim()+'」。';
+ return msg+'请沿用我为这个项目指定的素材，缺什么再告诉我。';
+}
+submit.onclick=async()=>{
+ if(busy||mode<0)return;
+ busy=true;submit.disabled=true;const prompt=brief();save();
+ try{
+  if(bridge()){
+   await window.openai.sendFollowUpMessage({prompt,title:'发送 MV 创作选择'});
+   if(!home.hidden||brief()!==prompt)return;
+   status.textContent='请在对话中查看发送状态。';
+  }else{
+   await navigator.clipboard.writeText(prompt);
+   status.textContent='已复制，粘贴到对话中即可。';
+  }
+ }catch{result.value=prompt;fallback.hidden=false;result.focus();result.select();status.textContent='可手动复制下方内容。'}
+ finally{busy=false;submit.disabled=false}
+};
+function restore(state){
+ const p=state?.privateContent;if(!p||!Number.isInteger(p.mode)||p.mode< -1||p.mode>3)return;
+ selected=Array.isArray(p.selected)?[...new Set(p.selected.filter(k=>Object.hasOwn(styles,k)))]:[];
+ drafts=routes.map((_,i)=>typeof p.drafts?.[i]==='string'?p.drafts[i].slice(0,800):'');
+ open(p.mode);
+}
+root.querySelectorAll('button').forEach(b=>b.classList.add('cursor-interaction'));
+open(/*START*/-1);
+restore(window.openai?.widgetState);
+window.addEventListener('openai:set_globals',ev=>{if(ev.detail?.globals?.widgetState&&!busy&&document.activeElement!==notes)restore(ev.detail.globals.widgetState)});
+})();
+</script>
+</div>
