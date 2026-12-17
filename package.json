@@ -1,0 +1,16 @@
+{
+  "name": "music-mv-creator",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "demo": "node examples/mini-demo/demo.cjs",
+    "test": "node --test tests/render.test.cjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  }
+}

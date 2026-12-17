@@ -1,0 +1,26 @@
+# 从时间线渲染到交付
+
+这些命令在 Skill 根目录运行。需要 Node.js 20+、npm、带 libx264 和 AAC 的 FFmpeg 及 ffprobe。首次执行 npm ci。纯文档和选择器无需安装画布依赖。先跑 [8 秒示例](../examples/mini-demo/README.md) 检查环境。
+
+## 新建项目
+
+复制 [时间线模板](../assets/timeline-template.json) 到独立工程目录，例如 work/timeline.json。把有权使用的歌曲放在同目录，在 JSON 顶层加一个 audio 字段，值为文件名。无声试剪可以省略。可按[项目示例](../assets/project-template/README.md)在每个镜头添加 image 字段。
+
+- width、height 是偶数像素，fps 是整数帧率。start 是音源起点秒数，duration 是项目长度秒数。镜头 at 和以下命令的区间都从项目零点起算。原曲 12 至 20 秒的项目用 start = 12、duration = 8，首镜 at = 0。
+- bpm 是固定速度，以项目起点为第一个拍点。非匀速歌曲或弱起段手动指定镜头与命中时间。节拍驱动的图层另按实际拍表修改。镜头起点舍入到最近帧，终点不含。局部导出的起点应对齐一帧。
+- colors 依次为底色、文字、主强调、辅助强调，使用六位十六进制色值。shots 按 at 严格递增，不得落在同一帧。fx 取自[动效索引](../effects/INDEX.md)。图片与音频相对 JSON 解析，仅使用可信本地素材。图片按填满裁切。
+- 这是程序图形和静帧合成工具。角色原画、复杂骨骼、视频图层和歌词识别需要另行准备。已有剪辑工程优先保留其时间和素材关系。
+
+## 先单帧，再带声片段，最后全段
+
+```sh
+node scripts/preview.cjs work/timeline.json build/frame.png 2.5
+node scripts/render.cjs work/timeline.json build/silent.mp4
+node scripts/export.cjs work/timeline.json build/clip.mp4 2 4
+node scripts/export.cjs work/timeline.json build/full.mp4
+node scripts/contact-sheet.cjs build/full.mp4 build/sheet.jpg 0 8 0.5
+```
+
+两个视频入口都接受可选的开始和结束秒数。输出 H.264，带声时混入 AAC。输出路径需未占用。缩略图参数为起点、终点、步长，最多 100 张，标签为请求的采样时刻。逐帧判断请查原视频时间戳。
+
+用 [mv.py](timeline.md) 做音轨抽查。上例若 start 为 12，局部导出的原曲检查范围为 14 到 16 秒。参考[审片清单](quality-control.md)检查动作、画幅、字形与片尾。

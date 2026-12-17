@@ -1,0 +1,9 @@
+{
+  "width": 1280, "height": 720, "fps": 30,
+  "start": 0, "duration": 4, "bpm": 100,
+  "colors": ["#141323", "#fff8ef", "#ffa331", "#8875ec"],
+  "shots": [
+    {"at": 0, "fx": ["push", "dust"]},
+    {"at": 2.4, "fx": ["hit", "title"], "center": true, "text": "TITLE"}
+  ]
+}

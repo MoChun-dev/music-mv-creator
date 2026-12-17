@@ -6,7 +6,7 @@
 
 ## 作品展示 · Floomin’ All Day — Nocturne
 
-[![Floomin’ All Day 封面，点击下载 4K 原片](docs/nocturne.jpg)](https://github.com/MoChun-dev/music-mv-creator/releases/download/v0.1.1/Floomin-Nocturne-4K60.mp4)
+[![Floomin’ All Day 封面，点击下载 4K 原片](https://raw.githubusercontent.com/MoChun-dev/music-mv-creator/main/docs/nocturne.jpg)](https://github.com/MoChun-dev/music-mv-creator/releases/download/v0.1.1/Floomin-Nocturne-4K60.mp4)
 
 **[下载 4K 原片（含声音）](https://github.com/MoChun-dev/music-mv-creator/releases/download/v0.1.1/Floomin-Nocturne-4K60.mp4)** · 3840 × 2160 · 60 fps · 2 分 39 秒 · 522 MiB
 
@@ -28,6 +28,27 @@
 
 也可以只给一首歌，让 Agent 先提几个方向。已有明确想法时，直接描述镜头或提供参考作品。返修时可以说「只改 00:08 到 00:10，重拍时推近一次，其他镜头保持不变」。
 
+## 有参考片，怎么让 Agent 学到你喜欢的部分？
+
+> 我喜欢这段视频里鼓点敲下去的一瞬间。只分析节奏和镜头，别沿用里面的角色和道具。请给出能核对的时间码，再选一个重拍，用我的素材试两种处理。
+
+[参考作品分析](references/style-analysis.md) 会区分可观察的内容和试剪假设。只给截图时可分析线条与构图。提供带声片段，还可以比较声音、动作峰值与回稳的时差。
+
+## 跑一个带声示例
+
+在解压目录打开终端。安装 Node.js 20+、npm、FFmpeg 和 ffprobe 后执行下列命令。示例自行合成音乐，不需要准备音频、原画或 API 密钥。
+
+```sh
+npm ci
+npm run demo
+```
+
+[![8 秒示例的镜头缩略图](examples/mini-demo/preview.jpg)](examples/mini-demo/README.md)
+
+在 `build/demo-…/` 里打开 demo.mp4。编辑同目录的 timeline.json 可修改文字、切镜时间和效果。示例含短暂局部反色。
+
+[四秒起步工程](assets/project-template/README.md) · [动效索引](effects/INDEX.md) · [渲染与导出](references/rendering.md) · [提示词模板](prompts/README.md) · [原片镜头表](examples/floomin-all-day/README.md)
+
 ## 十种画风，可混搭
 
 | 极简黑白 | 日系赛璐璐 | 涂鸦手绘 | 波普艺术 | 数字故障 |
@@ -41,8 +62,8 @@
 ## 运行条件与测试范围
 
 - 策划、分镜与返修指引可直接阅读。内嵌选择器构建需要 Node.js，本地浏览器版可直接打开。
-- 可选工具 `scripts/mv.py` 需要 Python 3.9+、NumPy、FFmpeg 和 ffprobe。支持检测候选瞬态、计算镜头帧数、为已有画面轨混音并抽查音轨偏移。
-- 原画和画面渲染依赖所用 Agent 的工具及本机环境。Skill 下载包不含示例视频、歌曲、人物原画或现成影片工程。
+- 可选工具 `scripts/mv.py` 需要 Python 3.9+、NumPy、FFmpeg 和 ffprobe。在 Python 虚拟环境中运行 `python -m pip install -r requirements.txt` 安装分析依赖。支持检测候选瞬态、计算镜头帧数、为已有画面轨混音并抽查音轨偏移。
+- 随包渲染器支持静帧、程序图形、单帧预览、片段与整段导出。原画生成和复杂人物绑定需另备工具。下载包不含《Floomin’ All Day》的歌曲、人物原画、原片或完整工程。
 - 首版用已有工程试跑了 13.92 秒带声样片，验证了跨段截取、局部返修与音轨检查。不同客户端的交互方式和从零创作的效果仍需实际验证。
 
 ## 许可证

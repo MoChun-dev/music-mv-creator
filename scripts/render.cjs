@@ -1,0 +1,110 @@
+const fs = require('node:fs')
+const path = require('node:path')
+const { createCanvas, loadImage } = require('@napi-rs/canvas')
+const effects = Object.create(null)
+for (const group of [
+  'camera',
+  'character',
+  'environment',
+  'flashback',
+  'geometry',
+  'impact',
+  'particles',
+  'transitions',
+  'typography',
+]) {
+  Object.assign(effects, require('../effects/' + group + '/index.cjs'))
+}
+
+function validate(p) {
+  const { width, height, fps, bpm, duration, colors, shots, start = 0 } = p
+  if (![width, height].every((x) => Number.isInteger(x) && x >= 2 && x <= 8192 && x % 2 === 0))
+    throw Error('width and height must be even integers in [2, 8192]')
+  if (
+    ![fps, bpm, duration].every((x) => Number.isFinite(x) && x > 0) ||
+    !Number.isInteger(fps) ||
+    !Number.isFinite(start) ||
+    start < 0
+  )
+    throw Error('Use positive integer fps, positive bpm and duration, nonnegative start')
+  if (!Array.isArray(colors) || colors.length !== 4 || !colors.every((x) => /^#[0-9a-f]{6}$/i.test(x)))
+    throw Error('Set four #RRGGBB colors')
+  if (!Array.isArray(shots) || shots[0]?.at !== 0) throw Error('First shot must start at 0')
+  let prev = -1
+  const frames = Math.ceil(duration * fps - 1e-9)
+  for (const shot of shots) {
+    const f = Math.round(shot.at * fps)
+    if (!Number.isFinite(shot.at) || shot.at >= duration || f <= prev || f >= frames)
+      throw Error('Shot frames must increase and fit duration')
+    if (!Array.isArray(shot.fx) || !shot.fx.every((id) => typeof id === 'string' && effects[id]))
+      throw Error('Unknown effect or invalid fx at ' + shot.at)
+    prev = f
+  }
+  return frames
+}
+
+async function project(file) {
+  const p = JSON.parse(fs.readFileSync(file, 'utf8'))
+  const frames = validate(p)
+  const { width: w, height: h, fps, bpm, shots, colors, start = 0 } = p
+  const resolve = (rel) => path.resolve(path.dirname(file), rel)
+  const images = new Map()
+  for (const shot of shots) {
+    shot.frame = Math.round(shot.at * fps)
+    if (shot.image && !images.has(shot.image))
+      images.set(shot.image, await loadImage(fs.readFileSync(resolve(shot.image))))
+  }
+  const canvas = createCanvas(w, h)
+  const c = canvas.getContext('2d')
+  function draw(frame) {
+    if (!Number.isInteger(frame) || frame < 0 || frame >= frames) throw Error('Frame outside timeline')
+    const i = shots.findLastIndex((s) => s.frame <= frame)
+    const shot = shots[i],
+      end = shots[i + 1]?.frame ?? frames
+    const t = frame / fps,
+      beat = (t * bpm) / 60
+    const s = {
+      w,
+      h,
+      unit: Math.min(w / 1280, h / 720),
+      shot,
+      colors,
+      t,
+      beat,
+      phase: beat % 1,
+      local: (frame - shot.frame) / fps,
+      progress: (frame - shot.frame) / (end - shot.frame),
+      remaining: (end - frame - 1) / fps,
+    }
+    c.fillStyle = colors[0]
+    c.fillRect(0, 0, w, h)
+    c.save()
+    c.translate(w / 2, h / 2)
+    c.save()
+    for (const id of shot.fx) if (['push', 'hit'].includes(id)) effects[id](c, s)
+    const image = images.get(shot.image)
+    if (image) {
+      const k = Math.max(w / image.width, h / image.height)
+      c.drawImage(
+        image,
+        (-image.width * k) / 2,
+        (-image.height * k) / 2,
+        image.width * k,
+        image.height * k,
+      )
+    }
+    function layer(id) {
+      c.save()
+      effects[id](c, s)
+      c.restore()
+    }
+    for (const id of shot.fx) if (!['push', 'hit', 'enter', 'exit'].includes(id)) layer(id)
+    c.restore()
+    for (const id of shot.fx) if (['enter', 'exit'].includes(id)) layer(id)
+    c.restore()
+    return canvas
+  }
+  return { w, h, fps, frames, start, duration: p.duration, audio: p.audio && resolve(p.audio), draw }
+}
+module.exports = { project, validate, effects }
+if (require.main === module) require('./export.cjs').main(false)

@@ -6,6 +6,9 @@
 | --- | --- |
 | 手里只有一首歌，想把画面讲清楚 | [从一首歌到第一支样片](first-cut.md) |
 | 画面都对拍了，还是觉得没劲 | [卡点手书的节奏与表演](beat-editing.md) |
+| 眨眼、头发和翅膀怎么动 | [人物动画练习](character-animation.md) |
+| 怎么把审美偏好讲给 Agent | [视觉设计与审美](visual-design.md) |
+| 画面、音频或工具出了问题 | [常见问题与解决方案](troubleshooting.md) |
 | 想知道一条修改意见怎样变成具体的帧数 | [《Floomin’ All Day》十四版创作复盘](nocturne.md) |
 
 ## 一份可以直接复制的创作需求

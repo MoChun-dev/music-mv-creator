@@ -1,0 +1,11 @@
+{
+  "width": 1280, "height": 720, "fps": 30,
+  "bpm": 120, "start": 0, "duration": 8,
+  "colors": ["#0c0d23", "#fff2d5", "#ff4a29", "#5dffe7"],
+  "shots": [
+    {"at": 0, "text": "ORBIT", "fx": ["push", "dust", "orbit", "title", "exit"]},
+    {"at": 2, "text": "SIGNAL", "fx": ["enter", "rain", "blink", "title"]},
+    {"at": 4, "text": "ECHO", "center": true, "fx": ["hit", "tunnel", "title", "negative"]},
+    {"at": 6, "text": "AFTERIMAGE", "fx": ["hit", "dust", "orbit", "ripples", "title"]}
+  ]
+}
