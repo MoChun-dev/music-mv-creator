@@ -2,7 +2,7 @@
 
 一个帮助创作者把歌曲做成音乐 MV 或卡点手书的 Agent Skill。可以先做十几秒带声样片，确定画风和节奏，再按时间码逐镜返修。
 
-[下载 Skill](https://github.com/MoChun-dev/music-mv-creator/releases/latest/download/music-mv-creator.zip) · [创作者指南](guides/README.md) · [卡点手书技巧](guides/beat-editing.md) · [十四版创作复盘](guides/nocturne.md)
+[下载 Skill](https://github.com/MoChun-dev/music-mv-creator/releases/latest/download/music-mv-creator.zip) · [创作者指南](guides/README.md) · [卡点手书技巧](guides/beat-editing.md)
 
 ## 作品展示 · Floomin’ All Day — Nocturne
 
@@ -12,7 +12,7 @@
 
 > 画面含快速闪烁和明暗反转。音乐《Floomin’ All Day》由 Adrian van Sin 创作。展示视频、封面及音乐不在本仓库的 MIT 授权范围内。
 
-我们从这支手书的制作与多轮返修中提炼了这个 Skill。原片完成后，又用 Skill 配合已有工程试跑了前奏和前四句。可以从这三处看不同的节奏处理。
+我们从这支手书的制作中提炼了这个 Skill。可以从这三处看不同的节奏处理。
 
 | 时间 | 看点 |
 | --- | --- |

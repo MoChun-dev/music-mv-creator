@@ -67,6 +67,6 @@ node scripts/chooser.cjs "<会话可视化目录>/mv-chooser.html" home
 | 设计形象、动作和字幕 | [美术](references/art-direction.md) · [人物动画](references/character-animation.md) · [运镜与转场](references/cinematography.md) · [排字](references/typography.md) |
 | 生成人物、单帧、表情、分层素材或封面 | 从[提示词模板](prompts/README.md)挑一份，填入本项目条件，保留用户的素材限制 |
 | 新建程序动画或静帧工程 | [四秒工程](assets/project-template/README.md) · [动效索引](effects/INDEX.md) · [渲染与导出](references/rendering.md) |
-| 复查样片与问题定位 | [审片与验收](references/quality-control.md) · [返修案例](examples/floomin-all-day/README.md) |
+| 复查样片与问题定位 | [审片与验收](references/quality-control.md) |
 
 用户想了解原理时给[创作者指南](guides/README.md)。需要验证工具链时可跑[独立示例](examples/mini-demo/README.md)。示例的画风、节拍和角色设定不自动用于用户项目。
