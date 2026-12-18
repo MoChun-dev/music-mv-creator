@@ -2,9 +2,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const styles = require('../references/styles.js');
-const [, , out, start = 'home'] = process.argv;
+const [, , out, start = 'home', tool = ''] = process.argv;
 const modes = ['home', 'general', 'beat', 'reference', 'free'];
-if (!out || !modes.includes(start)) throw Error('node scripts/chooser.cjs <output.html> [home|general|beat|reference|free]');
+if (!out || !modes.includes(start) || !['', 'blender', 'other'].includes(tool)) throw Error('node scripts/chooser.cjs <output.html> [home|general|beat|reference|free] [blender|other]');
 const root = path.resolve(__dirname, '../assets');
 const template = fs.readFileSync(path.join(root, 'chooser.html'), 'utf8');
 const previews = path.join(root, 'previews');
@@ -18,6 +18,7 @@ if (Object.keys(images).length !== Object.keys(styles).length ||
     !template.includes('/*PREVIEWS*/{}') || !template.includes('/*STYLES*/musicMvStyles')) throw Error('请核对示意图、画风提示词和模板标记');
 const html = template.slice(template.indexOf('<div id="music-mv-pick"')).replace('/*PREVIEWS*/{}', () => JSON.stringify(images))
                      .replace('/*STYLES*/musicMvStyles', () => JSON.stringify(styles).replaceAll('<', '\\u003c'))
+                     .replace("/*TOOL*/''", JSON.stringify(tool))
                      .replace('/*START*/-1', String(modes.indexOf(start)-1));
 const bytes = Buffer.byteLength(html);
 if (bytes >= 1000000) throw Error('请压缩预览图');

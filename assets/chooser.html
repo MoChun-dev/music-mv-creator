@@ -48,6 +48,13 @@
 #music-mv-pick .back{min-height:44px}
 @container (min-width:800px){#music-mv-pick .gallery{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @container (max-width:550px){#music-mv-pick .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}#music-mv-pick .routes{grid-template-columns:1fr;gap:9px}#music-mv-pick .choice{display:grid;grid-template-columns:31% 1fr}#music-mv-pick .choice img{height:100%;min-height:100px;object-position:37% center}#music-mv-pick .caption{padding:10px}#music-mv-pick .choice strong{font-size:15px}#music-mv-pick .topline{gap:4px}#music-mv-pick .style .topline{font-size:13px;flex-wrap:wrap;padding:7px}#music-mv-pick .go{font-size:15px}}
+#music-mv-pick .tools{border:0;padding:0;margin:18px 0 6px;min-width:0}
+#music-mv-pick .tools legend{padding:0;font-weight:650}
+#music-mv-pick .tools div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(198px,100%),1fr));gap:9px}
+#music-mv-pick .tools label{cursor:pointer;margin:7px 0 0;display:flex;gap:9px;align-items:baseline;border-radius:12px;background:var(--tile);border:1px solid var(--line);padding:11px 12px}
+#music-mv-pick .tools label:has(:checked){border-color:var(--brand);background:var(--tint)}
+#music-mv-pick .tools input{margin:0;accent-color:var(--brand)}
+#music-mv-pick .tools small{display:block;font-weight:400;font-size:12px;color:var(--sub)}
 </style>
 <div class="mast"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>MUSIC VIDEO STUDIO</div>
 <section data-page="home">
@@ -59,6 +66,13 @@
 <button type="button" class="back">← 更换创作方式</button>
 <h2></h2>
 <p class="intro"></p>
+<fieldset class="tools">
+<legend>要在你的 Blender 里创作吗？</legend>
+<div>
+<label><input type="radio" name="mv-tool" value="blender"><span>用 Blender<small>保留分层和关键帧，方便自己调节奏</small></span></label>
+<label><input type="radio" name="mv-tool" value="other"><span>不用 Blender<small>按需求选用其他制作工具</small></span></label>
+</div>
+</fieldset>
 <div class="gallery"></div>
 <details class="words" hidden><summary class="cursor-interaction">查看将使用的画风提示词</summary><div></div></details>
 <label for="music-notes">补充想法（可选）</label>
@@ -81,15 +95,21 @@ const routes=[
 ['参考作品创作','提供喜欢的视频、图片或文字描述，我会分析其视觉风格和表现手法。','collage'],
 ['自由发挥','我会先分析歌曲，再为你提出几个创作方向。','dreamy']];
 const bridge=()=>typeof window.openai?.sendFollowUpMessage==='function';
+const options=[...root.querySelectorAll('.tools input')];
+const initial=/*TOOL*/'';
+let tool=initial;
+for(const item of options)item.onchange=()=>{tool=item.value;update();save()};
 let mode=-1,selected=[],drafts=['','','',''],busy=false;
 // 只有实际选中的画法进入创作需求，图片只在图鉴中展示。
 const styleText=()=>mode===0||mode===1?selected.map((key,i)=>(i===0?'主画风':'辅助画风')+'「'+styles[key]+'」'+library[key].prompt):[];
 function save(){
- const data={modelContent:mode<0?null:{创作方式:routes[mode][0],画风提示词:styleText(),补充:drafts[mode]},privateContent:{mode,selected,drafts}};
+ const data={modelContent:mode<0?null:{创作方式:routes[mode][0],使用Blender:tool?tool==="blender":null,画风提示词:styleText(),补充:drafts[mode]},privateContent:{mode,selected,drafts,tool}};
  try{window.openai?.setWidgetState?.(data)?.catch(()=>{})}catch{}
 }
 function update(){
  fallback.hidden=true;
+ for(const item of options)item.checked=item.value===tool;
+ submit.disabled=busy||!tool;
  const lines=styleText();
  words.hidden=!lines.length;
  wordList.replaceChildren(...lines.map(text=>{const p=document.createElement('p');p.textContent=text;return p}));
@@ -99,7 +119,7 @@ function update(){
   b.setAttribute('aria-pressed',String(ix>=0));
   b.querySelector('em').textContent=ix===0?'✓ 主':ix>0?'✓ 辅':'＋';
  }
- status.textContent=mode<2?(names.length?'主风格 · '+names[0]+(names.length>1?'　混合 · '+names.slice(1).join('、'):''):'可跳过预设，直接描述想法'):(mode===2?'图片或视频可在聊天中附上':'有歌曲就先听歌，再定方向');
+ status.textContent=!tool?'请先选择是否用 Blender':mode<2?(names.length?'主风格 · '+names[0]+(names.length>1?'　混合 · '+names.slice(1).join('、'):''):'可跳过预设，直接描述想法'):(mode===2?'图片或视频可在聊天中附上':'有歌曲就先听歌，再定方向');
  submit.textContent=bridge()?'发送选择 →':'复制创作需求';
 }
 function open(i){
@@ -125,6 +145,7 @@ el('.back').onclick=()=>{const i=mode;open(-1);save();el('.routes').children[i].
 notes.oninput=()=>{drafts[mode]=notes.value;update();save()};
 function brief(){
  let msg='$mv-director 我选择「'+routes[mode][0]+'」。';
+ msg+=tool==='blender'?'请在我的 Blender 里创作，保留可编辑工程。已有本项目草稿时，先保存未存改动并备份，再在原工程上修改。':'这次不用 Blender。';
  if(styleText().length)msg+='只采用以下画风提示词，示意图不参与创作。'+styleText().join('');
  if(mode===2)msg+='根据我提供的参考提炼可借鉴的风格与表现手法。';
  if(mode===3)msg+='请先分析歌曲，再提出几个不同方向供我选择。';
@@ -132,7 +153,7 @@ function brief(){
  return msg+'请沿用我为这个项目指定的素材，缺什么再告诉我。';
 }
 submit.onclick=async()=>{
- if(busy||mode<0)return;
+ if(busy||mode<0||!tool)return;
  busy=true;submit.disabled=true;const prompt=brief();save();
  try{
   if(bridge()){
@@ -144,10 +165,11 @@ submit.onclick=async()=>{
    status.textContent='已复制，粘贴到对话中即可。';
   }
  }catch{result.value=prompt;fallback.hidden=false;result.focus();result.select();status.textContent='可手动复制下方内容。'}
- finally{busy=false;submit.disabled=false}
+ finally{busy=false;submit.disabled=!tool}
 };
 function restore(state){
  const p=state?.privateContent;if(!p||!Number.isInteger(p.mode)||p.mode< -1||p.mode>3)return;
+ tool=options.some(o=>o.value===p.tool)?p.tool:initial;
  selected=Array.isArray(p.selected)?[...new Set(p.selected.filter(k=>Object.hasOwn(styles,k)))]:[];
  drafts=routes.map((_,i)=>typeof p.drafts?.[i]==='string'?p.drafts[i].slice(0,800):'');
  open(p.mode);

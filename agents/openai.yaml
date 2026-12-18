@@ -1,4 +1,4 @@
 interface:
   display_name: "MV Director · 音乐 MV 创作"
-  short_description: "从音乐、参考作品或十种画风出发，设计音乐 MV 与卡点手书"
+  short_description: "音乐 MV 与卡点手书创作，可在 Blender 分层制作、原位返修"
   default_prompt: "用 $mv-director 帮我创作一支音乐 MV。"
