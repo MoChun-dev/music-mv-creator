@@ -124,7 +124,7 @@ Object.entries(styles).forEach(([k,label])=>{
 el('.back').onclick=()=>{const i=mode;open(-1);save();el('.routes').children[i].focus({preventScroll:true})};
 notes.oninput=()=>{drafts[mode]=notes.value;update();save()};
 function brief(){
- let msg='$music-mv-creator 我选择「'+routes[mode][0]+'」。';
+ let msg='$mv-director 我选择「'+routes[mode][0]+'」。';
  if(styleText().length)msg+='只采用以下画风提示词，示意图不参与创作。'+styleText().join('');
  if(mode===2)msg+='根据我提供的参考提炼可借鉴的风格与表现手法。';
  if(mode===3)msg+='请先分析歌曲，再提出几个不同方向供我选择。';

@@ -2,7 +2,7 @@
 
 一个帮助创作者把歌曲做成音乐 MV 或卡点手书的 Agent Skill。可以先做十几秒带声样片，确定画风和节奏，再按时间码逐镜返修。
 
-[下载 Skill](https://github.com/MoChun-dev/mv-director/releases/latest/download/music-mv-creator.zip) · [创作者指南](guides/README.md) · [卡点手书技巧](guides/beat-editing.md)
+[下载 Skill](https://github.com/MoChun-dev/mv-director/releases/latest/download/mv-director.zip) · [创作者指南](guides/README.md) · [卡点手书技巧](guides/beat-editing.md)
 
 ## 作品展示 · Floomin’ All Day — Nocturne
 
@@ -22,9 +22,9 @@
 
 ## 快速开始
 
-下载并解压，保留包含 `SKILL.md` 的整个 `music-mv-creator` 目录。以 Codex 为例，将它放在项目的 `.agents/skills/` 下，开启新会话，附上有权使用的音频和角色素材，试试这段话。
+下载并解压，保留包含 `SKILL.md` 的整个 `mv-director` 目录。以 Codex 为例，将它放在项目的 `.agents/skills/` 下，开启新会话，附上有权使用的音频和角色素材，试试这段话。
 
-> 用 $music-mv-creator 做一段卡点手书，只做前奏和前四句。保留我上传的角色设定，主画风用赛璐璐，副歌加一点几何动效。人物少动，背景用代码做。交付带声音的样片和可编辑工程。
+> 用 $mv-director 做一段卡点手书，只做前奏和前四句。保留我上传的角色设定，主画风用赛璐璐，副歌加一点几何动效。人物少动，背景用代码做。交付带声音的样片和可编辑工程。
 
 也可以只给一首歌，让 Agent 先提几个方向。已有明确想法时，直接描述镜头或提供参考作品。返修时可以说「只改 00:08 到 00:10，重拍时推近一次，其他镜头保持不变」。
 
