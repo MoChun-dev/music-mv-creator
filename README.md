@@ -1,14 +1,14 @@
-# Music MV Creator · 音乐 MV 创作
+# MV Director · 音乐 MV 创作
 
 一个帮助创作者把歌曲做成音乐 MV 或卡点手书的 Agent Skill。可以先做十几秒带声样片，确定画风和节奏，再按时间码逐镜返修。
 
-[下载 Skill](https://github.com/MoChun-dev/music-mv-creator/releases/latest/download/music-mv-creator.zip) · [创作者指南](guides/README.md) · [卡点手书技巧](guides/beat-editing.md)
+[下载 Skill](https://github.com/MoChun-dev/mv-director/releases/latest/download/music-mv-creator.zip) · [创作者指南](guides/README.md) · [卡点手书技巧](guides/beat-editing.md)
 
 ## 作品展示 · Floomin’ All Day — Nocturne
 
-[![Floomin’ All Day 封面，点击下载 4K 原片](https://raw.githubusercontent.com/MoChun-dev/music-mv-creator/main/docs/nocturne.jpg)](https://github.com/MoChun-dev/music-mv-creator/releases/download/v0.1.1/Floomin-Nocturne-4K60.mp4)
+[![Floomin’ All Day 封面，点击下载 4K 原片](https://raw.githubusercontent.com/MoChun-dev/mv-director/main/docs/nocturne.jpg)](https://github.com/MoChun-dev/mv-director/releases/download/v0.1.1/Floomin-Nocturne-4K60.mp4)
 
-**[下载 4K 原片（含声音）](https://github.com/MoChun-dev/music-mv-creator/releases/download/v0.1.1/Floomin-Nocturne-4K60.mp4)** · 3840 × 2160 · 60 fps · 2 分 39 秒 · 522 MiB
+**[下载 4K 原片（含声音）](https://github.com/MoChun-dev/mv-director/releases/download/v0.1.1/Floomin-Nocturne-4K60.mp4)** · 3840 × 2160 · 60 fps · 2 分 39 秒 · 522 MiB
 
 > 画面含快速闪烁和明暗反转。音乐《Floomin’ All Day》由 Adrian van Sin 创作。展示视频、封面及音乐不在本仓库的 MIT 授权范围内。
 
